@@ -1,0 +1,48 @@
+name: Update
+
+on:
+  # Run hourly
+  schedule:
+    - cron: '0 * * * *'
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/sync-version-with-upstream.yaml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write  # Let the default token commit and push.
+
+jobs:
+  sync:
+    name: 🔄 Sync version with upstream
+    environment: "Candidate Branch"
+    runs-on: ubuntu-slim
+    steps:
+      - name: 🔑 Load deploy key
+        if: github.event_name != 'pull_request'
+        uses: webfactory/ssh-agent@dc588b651fe13675774614f8e6a936a468676387 # v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_KEY }}
+      - name: 🔄 Sync version with upstream
+        uses: snapcrafters/ci/sync-version@9939932ba08b363c5c223bc6edd9650023bf153f # main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: ${{ github.ref }}
+          update-script: |
+            if [[ -n "${SSH_AUTH_SOCK:-}" ]]; then
+              git remote set-url origin "git@github.com:${{ github.repository }}.git"
+            fi
+            TAG=$(gh release view --repo AntigmaLabs/ante --json tagName --jq '.tagName')
+            VERSION="${TAG#v}"
+            if [[ -z "${VERSION}" || "${VERSION}" == "null" ]]; then
+              echo "Failed to determine upstream version (got '${TAG}')" >&2
+              exit 1
+            fi
+            sed -i 's/^\(version: \).*$/\1'"$VERSION"'/' snap/snapcraft.yaml

@@ -1,0 +1,9 @@
+summary: Smoke test basic ante CLI commands and help output.
+
+execute: |
+  ante --version
+  ante --help
+  ante auth --help
+  ante mcp --help
+  ante offline --help
+  ante serve --help

@@ -1,0 +1,5 @@
+summary: Test that ante doctor and ante catalog run cleanly.
+
+execute: |
+  ante doctor
+  ante catalog | grep -q '"providers"'

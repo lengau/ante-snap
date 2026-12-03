@@ -1,0 +1,18 @@
+backends:
+  craft:
+    type: craft
+    systems:
+      - ubuntu-24.04
+
+suites:
+  spread/general/:
+    summary: General integration tests
+    prepare: |
+      snap install "$CRAFT_ARTIFACT" --dangerous --classic
+    restore: |
+      snap remove ante --purge
+
+exclude:
+  - .git
+
+kill-timeout: 1h

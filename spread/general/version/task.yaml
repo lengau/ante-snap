@@ -1,0 +1,4 @@
+summary: Test that the ante snap installs and can output a version.
+
+execute: |
+  ante --version

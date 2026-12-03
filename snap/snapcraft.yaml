@@ -1,0 +1,37 @@
+name: ante
+title: Ante
+base: core26
+version: 0.4.1
+summary: A ghost in your shell. One Rust binary coding agent for any model.
+description: |
+  Ante is a fast, lightweight coding agent written in Rust that runs in your
+  terminal, headless CI, IDE via ACP, or locally with built-in inference.
+  Bring your own API keys (Anthropic, OpenAI, Gemini, DeepSeek, Grok,
+  OpenRouter, or custom endpoints) or run offline with local GGUF models.
+license: Apache-2.0
+contact: https://github.com/lengau/ante-snap/issues
+issues: https://github.com/lengau/ante-snap/issues
+source-code: https://github.com/lengau/ante-snap
+website: https://docs.antigma.ai
+
+grade: stable
+confinement: classic
+
+platforms:
+  amd64:
+  arm64:
+
+parts:
+  ante:
+    plugin: dump
+    source:
+      - on amd64: https://github.com/AntigmaLabs/ante/releases/download/v${SNAPCRAFT_PROJECT_VERSION}/ante-v${SNAPCRAFT_PROJECT_VERSION}-linux-x86_64-musl.tar.gz
+      - on arm64: https://github.com/AntigmaLabs/ante/releases/download/v${SNAPCRAFT_PROJECT_VERSION}/ante-v${SNAPCRAFT_PROJECT_VERSION}-linux-arm64-musl.tar.gz
+    organize:
+      ante: bin/ante
+    prime:
+      - bin/ante
+
+apps:
+  ante:
+    command: bin/ante
