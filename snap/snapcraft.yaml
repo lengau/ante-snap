@@ -1,7 +1,7 @@
 name: ante
 title: Ante
 base: core26
-version: 0.4.10
+version: 0.4.11
 summary: A ghost in your shell. One Rust binary coding agent for any model.
 description: |
   Ante is a fast, lightweight coding agent written in Rust that runs in your
